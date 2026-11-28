@@ -122,6 +122,23 @@ assert cfgp["casa_di_fila"] == 2
 pp = [mk(f"{c}{i}", 70 - i, c) for c, n in (("casa", 8), ("cura_persona", 4), ("abbigliamento", 3), ("elettronica", 3)) for i in range(n)]
 seq2 = [x.category for x in engine.pick(pp, cfgp, {}, limit=9)]
 assert [c == "casa" for c in seq2] == [True, True, False] * 3, seq2
+# Casa e Alimentari si dividono i posti "di fila" a metà
+assert cfgp["categorie"]["casa"]["max_giorno"] == cfgp["categorie"]["alimentari"]["max_giorno"] == 6
+food = ["Barilla Spaghetti", "De Cecco Olio Extra Vergine", "Rio Mare Tonno", "Mutti Passata", "Scotti Riso", "Valfrutta Ceci"]
+fp = [mk(f"al{i}", 60 - i, "alimentari", title=t) for i, t in enumerate(food)]
+seqf = [x.category for x in engine.pick(pp + fp, cfgp, {}, limit=12)]
+assert [c in ("casa", "alimentari") for c in seqf] == [True, True, False] * 4, seqf
+assert seqf.count("casa") == 4 and seqf.count("alimentari") == 4, seqf
+assert engine.parse_item(it("Barilla Pasta Spaghetti n.5, 5 kg", 8.0), "alimentari")
+assert engine.parse_item(it("Rio Mare Tonno all'Olio di Oliva 12 x 80 g", 9.0), "alimentari")
+assert not engine.parse_item(it("Pasta Dentifricia Sbiancante 6 pezzi", 9.0), "alimentari")
+assert not engine.parse_item(it("Macchina per la pasta in acciaio", 40.0), "alimentari")
+assert not engine.parse_item(it("Crocchette per gatti al tonno 3 kg", 12.0), "alimentari")
+# passaggio dalle impostazioni salvate: la quota di Casa si divide una volta sola
+from autodeals import runner
+old = {"settings": {"_v": 4, "categorie": {"casa": {"attiva": True, "max_giorno": 12}}}}
+runner._migrate(old); runner._migrate(old)
+assert old["settings"]["categorie"]["casa"]["max_giorno"] == old["settings"]["categorie"]["alimentari"]["max_giorno"] == 6
 # Casa senza offerte: il giro non si perde, esce un'altra categoria e lo schema riprende
 seq3 = [x.category for x in engine.pick([x for x in pp if x.category != "casa"], cfgp, {}, limit=3)]
 assert len(seq3) == 3 and "casa" not in seq3

@@ -7,7 +7,7 @@ from scraper import clean_title
 import re
 
 from . import settings
-from .categories import CATEGORIES
+from .categories import CATEGORIES, SPESA
 from .client import PARTNER_TAG, CreatorsClient
 
 
@@ -185,7 +185,7 @@ def pick(candidates: list[Deal], cfg: dict, state: dict, limit: int = 1, strict_
             continue
         queues.setdefault(d.category, []).append(d)
     cur = state.setdefault("deals_wrr", {})
-    n = cfg.get("casa_di_fila", 0)          # schema: n offerte di Casa di fila, poi 1 di un'altra categoria, e si ripete
+    n = cfg.get("casa_di_fila", 0)          # schema: n offerte di spesa (Casa/Alimentari) di fila, poi 1 di altro
     pos = state.get("deals_pos", 0)
     out: list[Deal] = []
     while len(out) < limit and total + len(out) < cfg["max_al_giorno"]:
@@ -197,9 +197,10 @@ def pick(candidates: list[Deal], cfg: dict, state: dict, limit: int = 1, strict_
         if not avail:
             break
         want_casa = n > 0 and pos % (n + 1) < n
-        others = {c: w for c, w in avail.items() if c != "casa"}
-        if n > 0 and want_casa and "casa" in avail:
-            sel = {"casa": avail["casa"]}
+        spesa = {c: w for c, w in avail.items() if c in SPESA}      # si alternano in proporzione alle quote
+        others = {c: w for c, w in avail.items() if c not in SPESA}
+        if n > 0 and want_casa and spesa:
+            sel = spesa
         elif n > 0 and not want_casa and others:
             sel = others
         else:                                # la categoria voluta non ha niente: si prende un'altra, il giro non si perde
@@ -217,7 +218,7 @@ def pick(candidates: list[Deal], cfg: dict, state: dict, limit: int = 1, strict_
             if strict_brand and brand(d) and brand(d) == prev:
                 continue          # mai due offerte di fila della stessa marca
             out.append(d)
-            if n > 0 and (best == "casa") == want_casa:
+            if n > 0 and (best in SPESA) == want_casa:
                 pos += 1
             break
     state["deals_pos"] = pos % (n + 1) if n > 0 else 0
