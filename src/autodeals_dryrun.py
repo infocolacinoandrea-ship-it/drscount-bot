@@ -25,15 +25,22 @@ def main() -> int:
         print(f"   [{d.category}] -{d.discount}% {d.price_txt} | {d.title} | {d.link}")
     print("\n== PROVA ALIMENTARI (tutte le parole)")
     kws = CATEGORIES["alimentari"]["keywords"]
-    for soglia in (40, 20):
-        c2 = settings.load({"settings": {"base_sconto": "was"}})
-        c2["categorie"]["alimentari"]["sconto_min"] = soglia
-        res = {d.asin: d for d in engine.scan(client, {**c2, "categorie": {"alimentari": c2["categorie"]["alimentari"]}},
-                                              {}, per_category=len(kws))}
-        ok = [d for d in res.values() if engine.passes(d, c2)]
-        print(f"soglia {soglia}%: {len(res)} con sconto, {len(ok)} validi (Amazon, prezzo precedente)")
-        for d in sorted(ok, key=lambda x: -x.discount)[:15]:
-            print(f"   -{d.discount}% {d.price_txt} | {d.full_title}")
+    raw = {}
+    for kw in kws:
+        for it in client.search(kw, "GroceryAndGourmetFood", min_saving=20):
+            d = engine.parse_item(it, "alimentari")
+            if d:
+                raw[d.asin] = d
+    from collections import Counter
+    print(len(raw), "prodotti con sconto >=20%", Counter((d.basis, d.seller == "Amazon") for d in raw.values()))
+    for soglia in (40, 30, 20):
+        for base in ("was", "any"):
+            for solo in (True, False):
+                n = [d for d in raw.values() if d.discount >= soglia and (base == "any" or d.basis == "WAS_PRICE")
+                     and (not solo or d.seller.lower() == "amazon") and 5 <= d.price]
+                print(f"soglia {soglia} base {base} soloAmazon {solo}: {len(n)}")
+    for d in sorted(raw.values(), key=lambda x: -x.discount)[:20]:
+        print(f"   -{d.discount}% {d.price_txt} {d.basis} {d.seller} | {d.full_title}")
     return 0
 
 
