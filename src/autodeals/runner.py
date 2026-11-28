@@ -86,6 +86,9 @@ def _migrate(s: dict):
         casa["max_giorno"] = tot - tot // 2
         cats["alimentari"] = {"attiva": True, "max_giorno": tot // 2}
         saved["_v"] = 5
+    if saved.get("_v", 0) < 6:       # 28/11: alimentari dal 20% in su
+        saved.setdefault("categorie", {}).setdefault("alimentari", {})["sconto_min"] = 20
+        saved["_v"] = 6
 
 
 def _post(s: dict, cfg: dict, d: engine.Deal) -> bool:

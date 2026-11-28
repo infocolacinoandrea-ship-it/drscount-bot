@@ -21,6 +21,7 @@ DEFAULTS = {
     "categorie": {c: {"attiva": True, "max_giorno": DEFAULT_QUOTAS.get(c, 3), "sconto_min": None} for c in CATEGORIES},
 }
 DEFAULTS["categorie"]["elettrodomestici"].update({"max_giorno": 1, "sconto_min": 60})   # solo super offerte
+DEFAULTS["categorie"]["alimentari"]["sconto_min"] = 20      # minimo: davanti vanno comunque sconti alti e pacchi
 
 
 def min_discount(cfg: dict, category: str) -> int:

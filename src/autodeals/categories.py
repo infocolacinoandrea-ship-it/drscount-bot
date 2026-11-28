@@ -52,10 +52,19 @@ CATEGORIES = {
         # solo dispensa: prodotti a lunga conservazione
         "keywords": ["pasta di semola", "olio extravergine di oliva", "tonno", "passata di pomodoro", "riso",
                      "legumi", "sugo pronto", "pesto", "farina", "pelati", "olio di semi", "sgombro"],
+        # pacchi scorta: cercati a ogni giro (2 a rotazione) oltre alle altre parole
+        "essenziali": ["pasta confezione scorta", "tonno multipack", "olio extravergine 5 litri",
+                       "passata di pomodoro confezione", "pasta 5 kg", "legumi confezione scorta"],
+        # titoli che indicano un pacco quantità: passano davanti ai pezzi singoli
+        "scorta": r"\d+\s*x\s*\d+|\bx\s*\d+\b|\b\d+\s*x\b|confezione|multipack|pacco|scorta|maxi|"
+                  r"\b\d+\s*(?:pezzi|pz|lattine|vasetti|barattoli|bottiglie|confezioni|pacchi)\b|"
+                  r"(?<![\d,.])(?:[2-9]|\d{2})\s*(?:kg|l|lt|litri)\b",
+        # sconto "interessante": sotto questa soglia si pubblica solo se non c'è di meglio
+        "sconto_buono": 30,
         "must": ["pasta", "spaghetti", "penne", "fusilli", "rigatoni", "riso", "olio extravergine", "olio extra vergine",
                  "olio di oliva", "olio d'oliva", "olio evo", "olio di semi", "tonno", "sgombro", "passata", "pelati",
                  "pomodoro", "pomodori", "pomodorini", "sugo", "sughi", "pesto", "legumi", "ceci", "fagioli",
-                 "lenticchie", "piselli", "farina"],
+                 "lenticchie", "piselli", "farina", "sardine"],
         # "pasta" e "olio" indicano anche cose che non si mangiano
         "not": ["dentifricia", "lavamani", "abrasiva", "termica", "modellare", "macchina", "pentola", "cuocipasta",
                 "cuociriso", "contenitore", "barattolo", "dispenser", "oliera", "cane", "cani", "gatto", "gatti",

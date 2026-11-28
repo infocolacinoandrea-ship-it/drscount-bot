@@ -139,6 +139,18 @@ from autodeals import runner
 old = {"settings": {"_v": 4, "categorie": {"casa": {"attiva": True, "max_giorno": 12}}}}
 runner._migrate(old); runner._migrate(old)
 assert old["settings"]["categorie"]["casa"]["max_giorno"] == old["settings"]["categorie"]["alimentari"]["max_giorno"] == 6
+assert settings.min_discount(settings.load(old), "alimentari") == 20 and settings.min_discount(settings.load(old), "casa") == 40
+# alimentari: sconti buoni davanti, a parità di fascia i pacchi; il 20% solo se non c'è altro
+cfga = settings.load({"settings": {"casa_di_fila": 0}})
+g1 = mk("g1", 22, "alimentari", title="Rio Mare Tonno 12 x 80 g")
+g2 = mk("g2", 35, "alimentari", title="Mutti Passata 700 g")
+g3 = mk("g3", 32, "alimentari", title="De Cecco Pasta 5 kg")
+g4 = mk("g4", 18, "alimentari", title="Scotti Riso confezione da 6")
+assert [x.asin for x in engine.pick([g1, g2, g3, g4], cfga, {}, limit=4)] == ["g3", "g2", "g1"]
+for t in ("Olio extra vergine 5 L", "Pomodori pelati 6 x 400 g", "Tonno multipack", "Fagioli 12 lattine"):
+    assert engine.priority(mk("p", 30, "alimentari", title=t)) == 2, t
+for t in ("Olio di semi 1,5 L", "Pasta di semola 500 g", "Sugo al basilico 400 g"):
+    assert engine.priority(mk("p", 30, "alimentari", title=t)) == 0, t
 # Casa senza offerte: il giro non si perde, esce un'altra categoria e lo schema riprende
 seq3 = [x.category for x in engine.pick([x for x in pp if x.category != "casa"], cfgp, {}, limit=3)]
 assert len(seq3) == 3 and "casa" not in seq3

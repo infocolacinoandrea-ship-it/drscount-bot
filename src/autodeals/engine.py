@@ -162,11 +162,22 @@ _BULK = re.compile(r"(\d+)\s*(?:x\s*)?(pastiglie|tabs|rotoli|lavaggi|capsule|pez
 
 
 def priority(d: Deal) -> int:
-    """2 = prima necessità in formato scorta, 1 = prima necessità, 0 = tutto il resto (solo categoria casa)."""
-    words = (CATEGORIES.get(d.category) or {}).get("essenziali_parole")
-    if not words or not _has(d.full_title or d.title, words):
+    """2 = pacco scorta (di prima necessità per la casa, o alimentare), 1 = prima necessità, 0 = tutto il resto."""
+    rules = CATEGORIES.get(d.category) or {}
+    title = d.full_title or d.title
+    if rules.get("scorta"):
+        return 2 if re.search(rules["scorta"], title, re.I) else 0
+    words = rules.get("essenziali_parole")
+    if not words or not _has(title, words):
         return 0
-    return 2 if _BULK.search(d.full_title or d.title) else 1
+    return 2 if _BULK.search(title) else 1
+
+
+def rank(d: Deal) -> tuple:
+    """Ordine dentro una categoria: prima gli sconti "buoni" (dove la categoria ha una soglia), poi i pacchi
+    scorta / la prima necessità, poi lo sconto più alto."""
+    good = d.discount >= (CATEGORIES.get(d.category) or {}).get("sconto_buono", 0)
+    return (not good, -priority(d), -d.discount)
 
 
 def pick(candidates: list[Deal], cfg: dict, state: dict, limit: int = 1, strict_brand: bool = True) -> list[Deal]:
@@ -177,7 +188,7 @@ def pick(candidates: list[Deal], cfg: dict, state: dict, limit: int = 1, strict_
     counts = today_counts(state)
     total = sum(counts.values())
     queues: dict[str, list[Deal]] = {}
-    for d in sorted(candidates, key=lambda x: (-priority(x), -x.discount)):
+    for d in sorted(candidates, key=rank):
         cat = cfg["categorie"].get(d.category) or {}
         if not cat.get("attiva", False) or not passes(d, cfg) or not not_recent(d, state, cfg["ripubblica_dopo_giorni"]):
             continue
