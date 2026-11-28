@@ -47,6 +47,21 @@ CATEGORIES = {
                  "bollitore", "tostapane", "scopa", "robot", "asciugamani", "coperta", "tappeto", "cuscino"],
         "not": ["tv", "smartphone", "cuffie"],
     },
+    "alimentari": {
+        "label": "Alimentari", "index": "GroceryAndGourmetFood",
+        # solo dispensa: prodotti a lunga conservazione
+        "keywords": ["pasta di semola", "olio extravergine di oliva", "tonno", "passata di pomodoro", "riso",
+                     "legumi", "sugo pronto", "pesto", "farina", "pelati", "olio di semi", "sgombro"],
+        "must": ["pasta", "spaghetti", "penne", "fusilli", "rigatoni", "riso", "olio extravergine", "olio extra vergine",
+                 "olio di oliva", "olio d'oliva", "olio evo", "olio di semi", "tonno", "sgombro", "passata", "pelati",
+                 "pomodoro", "pomodori", "pomodorini", "sugo", "sughi", "pesto", "legumi", "ceci", "fagioli",
+                 "lenticchie", "piselli", "farina"],
+        # "pasta" e "olio" indicano anche cose che non si mangiano
+        "not": ["dentifricia", "lavamani", "abrasiva", "termica", "modellare", "macchina", "pentola", "cuocipasta",
+                "cuociriso", "contenitore", "barattolo", "dispenser", "oliera", "cane", "cani", "gatto", "gatti",
+                "viso", "corpo", "capelli", "massaggio", "motore", "integratore", "perle", "compresse", "capsule",
+                "softgel"],
+    },
     "cura_persona": {
         "label": "Bellezza e cura persona", "index": "Beauty",
         "keywords": ["shampoo", "crema viso", "profumo", "rasoio", "spazzolino elettrico", "deodorante",
@@ -71,6 +86,9 @@ CATEGORIES = {
     },
 }
 
+# La "spesa": queste categorie si dividono i posti dello schema "di fila" (vedi engine.pick)
+SPESA = ("casa", "alimentari")
+
 # Quote giornaliere di partenza (modificabili da Telegram)
-DEFAULT_QUOTAS = {"elettrodomestici": 2, "abbigliamento": 3, "casa": 6, "cura_persona": 4,
+DEFAULT_QUOTAS = {"elettrodomestici": 2, "abbigliamento": 3, "casa": 6, "alimentari": 6, "cura_persona": 4,
                   "elettronica": 3, "informatica": 2, "infanzia": 2}

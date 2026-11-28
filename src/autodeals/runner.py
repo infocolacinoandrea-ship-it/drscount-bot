@@ -79,6 +79,13 @@ def _migrate(s: dict):
         saved.setdefault("categorie", {}).setdefault("casa", {})["max_giorno"] = 12
         saved["max_al_giorno"] = max(saved.get("max_al_giorno", 20), 20)
         saved["_v"] = 4
+    if saved.get("_v", 0) < 5:       # 28/11: la quota di Casa si divide a metà con Alimentari
+        cats = saved.setdefault("categorie", {})
+        casa = cats.setdefault("casa", {})
+        tot = casa.get("max_giorno", 12)
+        casa["max_giorno"] = tot - tot // 2
+        cats["alimentari"] = {"attiva": True, "max_giorno": tot // 2}
+        saved["_v"] = 5
 
 
 def _post(s: dict, cfg: dict, d: engine.Deal) -> bool:
