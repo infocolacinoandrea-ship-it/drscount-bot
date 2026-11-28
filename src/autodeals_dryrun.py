@@ -23,6 +23,17 @@ def main() -> int:
     print(f"\nSelezione con quote giornaliere: {len(chosen)} offerte")
     for d in chosen:
         print(f"   [{d.category}] -{d.discount}% {d.price_txt} | {d.title} | {d.link}")
+    print("\n== PROVA ALIMENTARI (tutte le parole)")
+    kws = CATEGORIES["alimentari"]["keywords"]
+    for soglia in (40, 20):
+        c2 = settings.load({"settings": {"base_sconto": "was"}})
+        c2["categorie"]["alimentari"]["sconto_min"] = soglia
+        res = {d.asin: d for d in engine.scan(client, {**c2, "categorie": {"alimentari": c2["categorie"]["alimentari"]}},
+                                              {}, per_category=len(kws))}
+        ok = [d for d in res.values() if engine.passes(d, c2)]
+        print(f"soglia {soglia}%: {len(res)} con sconto, {len(ok)} validi (Amazon, prezzo precedente)")
+        for d in sorted(ok, key=lambda x: -x.discount)[:15]:
+            print(f"   -{d.discount}% {d.price_txt} | {d.full_title}")
     return 0
 
 
