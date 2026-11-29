@@ -155,4 +155,27 @@ for t in ("Olio di semi 1,5 L", "Pasta di semola 500 g", "Sugo al basilico 400 g
 seq3 = [x.category for x in engine.pick([x for x in pp if x.category != "casa"], cfgp, {}, limit=3)]
 assert len(seq3) == 3 and "casa" not in seq3
 print("schema:", seq2)
+# mai due prodotti dello stesso tipo nello stesso giorno, anche di marche e categorie diverse
+a1 = mk("s1", 60, "casa", title="Famivac FV Aspirapolvere senza fili 45 kPa")
+a2 = mk("s2", 55, "casa", title="Philips Aspirapolvere senza sacco PowerPro Compact")
+a3 = mk("s3", 70, "elettronica", title="Lefant Robot Aspirapolvere Lavapavimenti")
+a4 = mk("s4", 65, "casa", title="Dyson Scopa Elettrica senza fili")
+alt = mk("s5", 45, "casa", title="Bialetti Padella antiaderente")
+assert {engine.product_type(engine.title_key(x)) for x in (a1, a2, a3, a4)} == {"aspirapolvere"}
+got = engine.pick([a1, a2, a3, a4, alt], cfgc, {}, limit=5)
+assert sum(x.asin != "s5" for x in got) == 1 and alt in got, [x.asin for x in got]
+now = dt.datetime.now(dt.timezone.utc)
+oggi = {"deals_titles": {engine.title_key(a1): now.isoformat()}}
+assert engine.pick([a2, a3, a4], cfgc, dict(oggi), limit=3) == []
+assert engine.pick([a2, a3, a4], cfgc, dict(oggi), limit=1, strict_brand=False) == []    # nemmeno in ultima spiaggia
+ieri = {"deals_titles": {engine.title_key(a1): (now - dt.timedelta(days=1, hours=1)).isoformat()}}
+assert len(engine.pick([a2], cfgc, ieri, limit=1)) == 1                                   # il giorno dopo sì
+tipo = lambda t: engine.product_type(k(t))
+assert tipo("Dixan Detersivo Lavatrice 100") == "detersivo"
+assert tipo("Svelto Detersivo Piatti Limone") == "detersivo piatti"
+assert tipo("Rio Mare Tonno all'Olio di Oliva") == "tonno"
+assert tipo("Air Wick Deodorante per ambienti") == "profumatore"
+assert tipo("Borotalco Deodorante Spray") == "deodorante"
+assert tipo("Davidoff Cool Water Eau de Parfum Uomo") == tipo("Hugo Boss Eau de Toilette") == "profumo"
+assert tipo("Oggetto sconosciuto") == ""
 print("tutto ok")

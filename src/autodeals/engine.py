@@ -7,7 +7,7 @@ from scraper import clean_title
 import re
 
 from . import settings
-from .categories import CATEGORIES, SPESA
+from .categories import CATEGORIES, SPESA, TIPI
 from .client import PARTNER_TAG, CreatorsClient
 
 
@@ -107,9 +107,12 @@ def passes(d: Deal, cfg: dict) -> bool:
     return True
 
 
+ITALIA = dt.timezone(dt.timedelta(hours=1))
+
+
 def today_counts(state: dict) -> dict:
     """Quante offerte per categoria sono già uscite oggi (fuso orario italiano)."""
-    day = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).strftime("%Y-%m-%d")
+    day = dt.datetime.now(ITALIA).strftime("%Y-%m-%d")
     return (state.get("deals_daily") or {}).get(day, {})
 
 
@@ -180,10 +183,26 @@ def rank(d: Deal) -> tuple:
     return (not good, -priority(d), -d.discount)
 
 
+def product_type(key: str) -> str:
+    """Tipo di prodotto (vedi TIPI) di un titolo normalizzato con title_key; "" se non è fra quelli noti.
+    Vale la parola che compare per prima; a parità di posizione l'espressione più lunga."""
+    padded = f" {key} "
+    hits = [(padded.find(f" {w} "), -len(w), t) for t, words in TIPI.items() for w in words if f" {w} " in padded]
+    return min(hits)[2] if hits else ""
+
+
+def today_types(state: dict) -> set[str]:
+    """Tipi di prodotto già usciti oggi (fuso orario italiano)."""
+    today = dt.datetime.now(ITALIA).date()
+    return {t for key, ts in (state.get("deals_titles") or {}).items()
+            if dt.datetime.fromisoformat(ts).astimezone(ITALIA).date() == today and (t := product_type(key))}
+
+
 def pick(candidates: list[Deal], cfg: dict, state: dict, limit: int = 1, strict_brand: bool = True) -> list[Deal]:
     """Sceglie a rotazione fra le categorie, in proporzione alle quote (smooth weighted round-robin):
     con casa 6, cura persona 4, elettronica 3 esce per esempio casa, cura, casa, elettronica, casa, cura...
     Dentro ogni categoria prima lo sconto più alto. Rispetta filtri, doppioni, quote e tetto giornaliero.
+    Mai due offerte dello stesso tipo di prodotto (due aspirapolvere, due shampoo...) nello stesso giorno.
     La rotazione continua da un controllo all'altro (state["deals_wrr"])."""
     counts = today_counts(state)
     total = sum(counts.values())
@@ -199,6 +218,7 @@ def pick(candidates: list[Deal], cfg: dict, state: dict, limit: int = 1, strict_
     n = cfg.get("casa_di_fila", 0)          # schema: n offerte di spesa (Casa/Alimentari) di fila, poi 1 di altro
     pos = state.get("deals_pos", 0)
     out: list[Deal] = []
+    used = today_types(state)
     while len(out) < limit and total + len(out) < cfg["max_al_giorno"]:
         avail = {}
         for c, q in queues.items():
@@ -228,6 +248,10 @@ def pick(candidates: list[Deal], cfg: dict, state: dict, limit: int = 1, strict_
             prev = brand(out[-1]) if out else state.get("deals_last_brand")
             if strict_brand and brand(d) and brand(d) == prev:
                 continue          # mai due offerte di fila della stessa marca
+            kind = product_type(title_key(d))
+            if kind and kind in used:
+                continue          # quel tipo di prodotto oggi è già uscito
+            used.add(kind)
             out.append(d)
             if n > 0 and (best in SPESA) == want_casa:
                 pos += 1

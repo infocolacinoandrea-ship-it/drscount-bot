@@ -98,6 +98,50 @@ CATEGORIES = {
 # La "spesa": queste categorie si dividono i posti dello schema "di fila" (vedi engine.pick)
 SPESA = ("casa", "alimentari")
 
+# Tipi di prodotto: al massimo UNA offerta per tipo al giorno, di qualsiasi marca e categoria.
+# Le parole sono confrontate col titolo normalizzato (engine.title_key: minuscole, senza numeri, "di", "per"...).
+# Se un titolo ne contiene più di una vale la prima che compare ("Detersivo Lavatrice" è un detersivo).
+TIPI = {
+    "aspirapolvere": ["aspirapolvere", "aspirapolveri", "robot aspirapolvere", "robot lavapavimenti", "roomba",
+                      "scopa elettrica", "scopa ricaricabile", "scopa senza fili", "aspirabriciole"],
+    # casa
+    "detersivo piatti": ["detersivo piatti"],
+    "detersivo": ["detersivo", "detersivi", "capsule lavatrice", "pods"],
+    "pastiglie lavastoviglie": ["pastiglie", "tabs"],
+    "ammorbidente": ["ammorbidente"], "profumatore": ["profumatore", "profumatori", "deodorante ambienti"],
+    "carta igienica": ["carta igienica"], "carta cucina": ["carta cucina", "scottex", "asciugatutto"],
+    "sacchetti": ["sacchetti"], "sgrassatore": ["sgrassatore"], "candeggina": ["candeggina"],
+    "brillantante": ["brillantante"], "fazzoletti": ["fazzoletti"],
+    "pentole": ["pentola", "pentole", "padella", "padelle"], "lenzuola": ["lenzuola", "lenzuolo"],
+    "piumone": ["piumone"], "materasso": ["materasso"], "bottiglia termica": ["bottiglia termica", "borraccia"],
+    "friggitrice": ["friggitrice"], "organizer": ["organizer"], "frullatore": ["frullatore"], "ferro da stiro": ["ferro stiro"],
+    # elettrodomestici ed elettronica
+    "lavatrice": ["lavatrice", "lavasciuga"], "asciugatrice": ["asciugatrice"], "lavastoviglie": ["lavastoviglie"],
+    "frigorifero": ["frigorifero", "frigo", "frigocongelatore"], "congelatore": ["congelatore"], "forno": ["forno"],
+    "condizionatore": ["condizionatore", "climatizzatore"], "tv": ["tv", "televisore"],
+    "cuffie": ["cuffie", "auricolari"], "caricatore": ["caricatore", "caricabatterie"], "smartwatch": ["smartwatch"],
+    "tablet": ["tablet"], "telecamera": ["telecamera"], "altoparlante": ["altoparlante", "speaker"],
+    "power bank": ["power bank", "powerbank"], "soundbar": ["soundbar"], "ssd": ["ssd"], "monitor": ["monitor"],
+    "mouse": ["mouse"], "tastiera": ["tastiera"], "router": ["router"], "stampante": ["stampante"],
+    "hard disk": ["hard disk"],
+    # cura persona
+    "shampoo": ["shampoo"], "bagnoschiuma": ["bagnoschiuma", "bagnodoccia"],
+    "deodorante": ["deodorante", "deodoranti", "deo"], "profumo": ["profumo", "parfum", "eau de toilette"],
+    "crema": ["crema"], "siero": ["siero"], "rasoio": ["rasoio"], "spazzolino": ["spazzolino"],
+    "asciugacapelli": ["asciugacapelli", "phon"],
+    # alimentari
+    "pasta": ["pasta", "spaghetti", "penne", "fusilli", "rigatoni"], "riso": ["riso"],
+    "olio": ["olio extravergine", "olio extra vergine", "olio oliva", "olio evo", "olio semi"],
+    "tonno": ["tonno"], "sgombro": ["sgombro"], "sardine": ["sardine"],
+    "pomodoro": ["passata", "pelati", "pomodoro", "pomodori", "pomodorini"], "sugo": ["sugo", "sughi", "pesto"],
+    "legumi": ["legumi", "ceci", "fagioli", "lenticchie", "piselli"], "farina": ["farina"],
+    # abbigliamento e infanzia
+    "scarpe": ["scarpe", "sneakers", "sneaker"], "giacca": ["giacca", "giubbotto", "piumino"], "jeans": ["jeans"],
+    "felpa": ["felpa"], "maglione": ["maglione"], "pantaloni": ["pantaloni"], "maglietta": ["maglietta", "shirt"],
+    "zaino": ["zaino"], "pannolini": ["pannolini"], "passeggino": ["passeggino"], "seggiolino": ["seggiolino"],
+    "biberon": ["biberon"], "salviette": ["salviette"], "lettino": ["lettino"],
+}
+
 # Quote giornaliere di partenza (modificabili da Telegram)
 DEFAULT_QUOTAS = {"elettrodomestici": 2, "abbigliamento": 3, "casa": 6, "alimentari": 6, "cura_persona": 4,
                   "elettronica": 3, "informatica": 2, "infanzia": 2}
