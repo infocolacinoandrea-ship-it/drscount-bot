@@ -41,7 +41,10 @@ AUTO_STORY = os.getenv("AUTO_STORY", "1") == "1"
 AUTO_PUBLISH = os.getenv("AUTO_PUBLISH", "0") == "1"
 # Minuti minimi tra un post e l'altro, per non pubblicare a raffica
 MIN_MINUTES_BETWEEN_POSTS = int(os.getenv("MIN_MINUTES_BETWEEN_POSTS", "20"))
-JITTER_MINUTES = int(os.getenv("JITTER_MINUTES", "0"))  # margine casuale aggiunto alla pausa
+JITTER_MINUTES = int(os.getenv("JITTER_MINUTES", "50"))  # spostamento casuale di ogni orario del giorno
+# Fascia di pubblicazione su Instagram (ora italiana); gli orari li calcola orari.py
+POST_START_HOUR = int(os.getenv("POST_START_HOUR", "10"))
+POST_END_HOUR = int(os.getenv("POST_END_HOUR", "21"))
 
 # Parole che fanno salire il punteggio: il focus della pagina è la casa
 HOME_KEYWORDS = [

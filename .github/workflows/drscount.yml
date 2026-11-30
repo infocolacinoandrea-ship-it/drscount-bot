@@ -46,7 +46,9 @@ jobs:
           LOOKBACK_HOURS: "2"   # solo offerte pubblicate sul canale nelle ultime 2 ore
           MAX_PREVIEWS_PER_DAY: "4"    # contenuti massimi al giorno (ridotto a 4 il 30/11 dopo la restrizione di Instagram)
           MIN_MINUTES_BETWEEN_POSTS: "90"  # pausa minima tra due contenuti
-          JITTER_MINUTES: "60"         # + da 0 a 60 minuti casuali
+          JITTER_MINUTES: "50"         # ogni orario del giorno si sposta di 0-50 minuti casuali
+          POST_START_HOUR: "10"        # si pubblica solo fra le 10...
+          POST_END_HOUR: "21"          # ...e le 21 (ora italiana)
           AUTO_PUBLISH: "1"            # pubblica senza approvazione
           MIN_DISCOUNT: "0"            # nessun filtro: tutte le offerte del canale
           MIN_RATING: "0"
