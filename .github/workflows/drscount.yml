@@ -44,7 +44,7 @@ jobs:
           TG_CHANNEL: drscount
           LISTEN_MINUTES: "25"
           LOOKBACK_HOURS: "2"   # solo offerte pubblicate sul canale nelle ultime 2 ore
-          MAX_PREVIEWS_PER_DAY: "8"    # contenuti massimi al giorno (ridotto dopo il blocco Meta del 17/11)
+          MAX_PREVIEWS_PER_DAY: "4"    # contenuti massimi al giorno (ridotto a 4 il 30/11 dopo la restrizione di Instagram)
           MIN_MINUTES_BETWEEN_POSTS: "90"  # pausa minima tra due contenuti
           JITTER_MINUTES: "60"         # + da 0 a 60 minuti casuali
           AUTO_PUBLISH: "1"            # pubblica senza approvazione
