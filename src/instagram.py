@@ -15,10 +15,27 @@ def _check(r: requests.Response) -> dict:
     return data
 
 
+def _ai_label() -> dict:
+    """Etichetta "Info IA" di Instagram: va chiesta quando si crea il contenitore del contenuto."""
+    return {"is_ai_generated": "true"} if config.AI_LABEL else {}
+
+
+def _log_ai_label(media_id: str):
+    """Scrive nel log se Instagram ha davvero messo l'etichetta (non blocca mai la pubblicazione)."""
+    if not config.AI_LABEL:
+        return
+    try:
+        res = _check(requests.get(f"{config.IG_API}/{media_id}", params={
+            "fields": "is_ai_generated", "access_token": config.IG_TOKEN}, timeout=30))
+        print(f"etichetta IA su {media_id}: {res.get('is_ai_generated')}")
+    except Exception as e:
+        print(f"etichetta IA su {media_id}: controllo non riuscito ({type(e).__name__})")
+
+
 def publish_image(image_url: str, caption: str = "", story: bool = False) -> str:
     base = f"{config.IG_API}/{config.IG_USER_ID}"
     tok = {"access_token": config.IG_TOKEN}
-    data = {"image_url": image_url, **tok}
+    data = {"image_url": image_url, **tok, **_ai_label()}
     if story:
         data["media_type"] = "STORIES"
     else:
@@ -36,6 +53,7 @@ def publish_image(image_url: str, caption: str = "", story: bool = False) -> str
         time.sleep(3)
 
     res = _check(requests.post(f"{base}/media_publish", data={"creation_id": container, **tok}, timeout=60))
+    _log_ai_label(res["id"])
     return res["id"]
 
 
@@ -43,7 +61,7 @@ def publish_video(video_url: str, caption: str = "", story: bool = False, cover_
     """Pubblica un reel (o una storia video). Instagram elabora il video: si aspetta FINISHED."""
     base = f"{config.IG_API}/{config.IG_USER_ID}"
     tok = {"access_token": config.IG_TOKEN}
-    data = {"video_url": video_url, **tok}
+    data = {"video_url": video_url, **tok, **_ai_label()}
     if story:
         data["media_type"] = "STORIES"
     else:
@@ -62,6 +80,7 @@ def publish_video(video_url: str, caption: str = "", story: bool = False, cover_
     else:
         raise RuntimeError("Instagram ci mette troppo a elaborare il video")
     res = _check(requests.post(f"{base}/media_publish", data={"creation_id": container, **tok}, timeout=60))
+    _log_ai_label(res["id"])
     return res["id"]
 
 

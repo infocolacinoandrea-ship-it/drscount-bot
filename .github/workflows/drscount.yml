@@ -50,6 +50,7 @@ jobs:
           POST_START_HOUR: "10"        # si pubblica solo fra le 10...
           POST_END_HOUR: "21"          # ...e le 21 (ora italiana)
           AUTO_PUBLISH: "1"            # pubblica senza approvazione
+          AI_LABEL: "1"                # etichetta "Info IA" su post, reel e storie
           MIN_DISCOUNT: "0"            # nessun filtro: tutte le offerte del canale
           MIN_RATING: "0"
           MIN_REVIEWS: "0"

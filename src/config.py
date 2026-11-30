@@ -37,6 +37,9 @@ ACTIVE_HOURS = (7, 23)  # ora italiana in cui il bot lavora
 # Dopo ogni post pubblica anche una storia con la stessa grafica
 AUTO_STORY = os.getenv("AUTO_STORY", "1") == "1"
 
+# Etichetta "Info IA" su tutto quello che si pubblica su Instagram (1 = sì)
+AI_LABEL = os.getenv("AI_LABEL", "1") == "1"
+
 # Pubblicazione automatica senza approvazione (1 = sì)
 AUTO_PUBLISH = os.getenv("AUTO_PUBLISH", "0") == "1"
 # Minuti minimi tra un post e l'altro, per non pubblicare a raffica
