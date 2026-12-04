@@ -214,7 +214,8 @@
   31353,
   31356,
   31359,
-  31364
+  31364,
+  31370
  ],
  "pending": {},
  "published": {
@@ -418,11 +419,11 @@
   "31353": "18107471927355360",
   "31356": "18066065222567956",
   "31359": "18198548413397573",
-  "31364": "18225964939339895"
+  "31364": "18225964939339895",
+  "31370": "18092558636281365"
  },
  "tg_offset": 487048536,
  "daily": {
-  "2026-11-20": 8,
   "2026-11-21": 8,
   "2026-11-22": 8,
   "2026-11-23": 8,
@@ -435,26 +436,27 @@
   "2026-11-30": 4,
   "2026-12-01": 4,
   "2026-12-02": 4,
-  "2026-12-03": 4
+  "2026-12-03": 4,
+  "2026-12-04": 1
  },
  "last_refresh": "",
- "last_post": "2026-12-03T19:39:40.826797+00:00",
- "next_format": "reel",
+ "last_post": "2026-12-04T09:18:54.470720+00:00",
+ "next_format": "post",
  "chats": {
   "-1005617414476": "Dr.scount test"
  },
- "deals_last_scan": 1796371290.229067,
+ "deals_last_scan": 1796374931.6915278,
  "deals_rotation": {
-  "elettrodomestici": 2,
-  "abbigliamento": 0,
-  "casa": 4,
-  "cura_persona": 1,
-  "elettronica": 1,
+  "elettrodomestici": 8,
+  "abbigliamento": 6,
+  "casa": 10,
+  "cura_persona": 7,
+  "elettronica": 7,
   "informatica": 2,
   "infanzia": 4,
-  "casa:ess": 10,
+  "casa:ess": 2,
   "alimentari:ess": 4,
-  "alimentari": 10
+  "alimentari": 4
  },
  "deals_seen": {
   "B0CB6T1ZP6": "2026-11-25T13:41:24.685449+00:00",
