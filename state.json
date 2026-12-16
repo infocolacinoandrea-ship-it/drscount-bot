@@ -537,7 +537,7 @@
  "chats": {
   "-1005617414476": "Dr.scount test"
  },
- "deals_last_scan": 1797400836.806424,
+ "deals_last_scan": 1797402362.264805,
  "deals_rotation": {
   "elettrodomestici": 4,
   "abbigliamento": 4,
@@ -678,7 +678,7 @@
   "B08Z56SVSG": "2026-12-15T08:02:13.708436+00:00",
   "B0GXW29MMH": "2026-12-15T12:03:56.325231+00:00",
   "B0CKR9CLQY": "2026-12-15T13:04:09.613268+00:00",
-  "B08K7582QR": "2026-12-16T06:01:12.852621+00:00"
+  "B08K7582QR": "2026-12-16T06:26:36.706575+00:00"
  },
  "deals_daily": {
   "2026-12-14": {
@@ -38951,7 +38951,7 @@
   "biffi pesto vegetale": "2026-12-15T08:02:13.708436+00:00",
   "borotalco deodorante roll on fresco": "2026-12-15T12:03:56.325231+00:00",
   "palmolive men bagnoschiuma uomo energizzante": "2026-12-15T13:04:09.613268+00:00",
-  "only sons onsceres life hoodie sweat noos felpa cappuccio": "2026-12-16T06:01:12.852621+00:00"
+  "only sons onsceres life hoodie sweat noos felpa cappuccio": "2026-12-16T06:26:36.706575+00:00"
  },
  "deals_hashes": [
   [
@@ -39304,7 +39304,7 @@
   ],
   [
    "71e8d4c4c4c4aaaa",
-   "2026-12-16T06:01:12.852621+00:00"
+   "2026-12-16T06:26:36.706575+00:00"
   ]
  ],
  "deals_last_brand": "only",
@@ -39313,10 +39313,10 @@
  "slots": {
   "date": "2026-12-16",
   "times": [
-   "10:49",
-   "13:40",
-   "16:50",
-   "20:32"
+   "10:26",
+   "14:03",
+   "17:04",
+   "20:09"
   ]
  }
 }
