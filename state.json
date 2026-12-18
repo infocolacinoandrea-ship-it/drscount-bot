@@ -555,18 +555,18 @@
  "chats": {
   "-1005617414476": "Dr.scount test"
  },
- "deals_last_scan": 1797595371.6730433,
+ "deals_last_scan": 1797598989.8802445,
  "deals_rotation": {
-  "elettrodomestici": 6,
-  "abbigliamento": 6,
-  "casa": 7,
-  "cura_persona": 1,
-  "elettronica": 1,
+  "elettrodomestici": 12,
+  "abbigliamento": 2,
+  "casa": 2,
+  "cura_persona": 7,
+  "elettronica": 7,
   "informatica": 2,
   "infanzia": 4,
-  "casa:ess": 0,
+  "casa:ess": 6,
   "alimentari:ess": 4,
-  "alimentari": 4
+  "alimentari": 10
  },
  "deals_seen": {
   "B0CB6T1ZP6": "2026-12-13T08:01:47.225626+00:00",
